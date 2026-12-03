@@ -13,6 +13,11 @@ dependencies = [
     "numpy>=1.26",
 ]
 
+[project.optional-dependencies]
+agentduet = [
+    "agentduet>=1.0.0; python_version >= '3.12'",
+]
+
 [project.scripts]
 oggle = "oggle.cli:main"
 

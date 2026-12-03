@@ -100,6 +100,11 @@ class VadGate:
     def pre_roll_len(self) -> int:
         return self._ring_len
 
+    @property
+    def is_speech(self) -> bool:
+        """Whether the gate is currently latched in active speech (or hangover)."""
+        return self._active
+
     def reset(self) -> None:
         self._vad.reset()
         self._active = False

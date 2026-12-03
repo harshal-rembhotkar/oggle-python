@@ -69,6 +69,11 @@ uv run python examples/jitter_sim.py
 uv run python examples/stt_chunker.py
 uv run python examples/udp_loopback.py
 uv run python examples/ws_loopback.py
+
+# AgentDuet Python SDK integration (VoiceModel + VAD/barge-in, stereo Opus call recorder, adapter tap)
+uv run --extra agentduet python examples/agentduet_voice_model.py --demo
+uv run --extra agentduet python examples/agentduet_call_recorder.py --demo
+uv run --extra agentduet python examples/agentduet_recording_wrapper.py --demo
 ```
 
 ## Documentation

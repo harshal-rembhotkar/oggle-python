@@ -124,6 +124,11 @@ class Chunker:
     def gate(self) -> VadGate:
         return self._gate
 
+    @property
+    def in_speech(self) -> bool:
+        """Whether the chunker is currently inside an active speech segment."""
+        return self._gate.is_speech
+
     def reset(self) -> None:
         self._gate.reset()
         self._seg_frames = 0

@@ -116,10 +116,17 @@ def test_chunker_endpointing_and_quiet_frame_max_length_split() -> None:
     def _on(s: Segment) -> None:
         segs.append((s.id, s.start_48k, s.end_48k, int(s.samples_16k.size), s.reason))
 
+    assert not chunker.in_speech
+    saw_in_speech = False
     for f in range(110):
         frame = _voiced_frame(f, 7000.0) if (15 <= f < 40 or 60 <= f < 90) else silence
         chunker.push_frame(frame, _on)
+        if chunker.in_speech:
+            saw_in_speech = True
+            assert chunker.gate.is_speech
     chunker.flush(_on)
+    assert saw_in_speech
+    assert not chunker.in_speech
     assert len(segs) == 2
     assert segs[0][4] == SegmentReason.ENDPOINT
     assert segs[1][4] == SegmentReason.ENDPOINT
