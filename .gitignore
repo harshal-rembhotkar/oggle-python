@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local portable tools (e.g. uv)
+.tools/
+*.wav
+!tests/golden/*.wav
